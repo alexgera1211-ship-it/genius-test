@@ -163,7 +163,7 @@ ul {
 
 .hero-title {
     margin-bottom: 0;
-    color:var(--color-primary-light);
+    color: var(--color-primary-light);
     text-align: center;
     font-size: 128px;
     font-weight: 900;
@@ -175,8 +175,8 @@ ul {
 
 /* Advantages section */
 .advantages-section {
-background-color: var(--color-brand-normal);
-padding: 16px 0;
+    background-color: var(--color-brand-normal);
+    padding: 16px 0;
 }
 
 .advantages-list {
@@ -234,16 +234,25 @@ padding: 16px 0;
     margin-bottom: 16px;
 }
 .chefs-title {
-    max-width: 520px;
+    position: relative;
     margin: 0 auto 80px;
 }
 
 .chefs-title::before,
 .chefs-title::after {
-    display: block;
+    position: absolute;
+    bottom: 24px;
     width: 352px;
     border: 2px solid var(--color-brand-light);
     content:'';
+}
+
+.chefs-title::before {
+    left: 0;
+}
+
+.chefs-title::after {
+    right: 0;
 }
 .chefs-list {
     display: flex;
@@ -342,10 +351,42 @@ cursor: pointer;
     border: none;
     border-radius: 16px;
 }
+
 /*Footer section*/
 .footer {
     padding: 32px 0;
+    background-image: url('../images/footer-background.png');
+    background-color: var(--color-primary-dark);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
 }
+
+.footer::before,
+.footer::after {
+    position: absolute;
+    bottom: 0;
+    background-repeat: no-repeat;
+    content: '';
+}
+
+.footer::before {
+    width: 180px;
+    height: 120px;
+    left: 0;
+    background-image: url(../images/decor-bread-small1.png);
+}
+
+.footer::after {
+    width: 380px;
+    height: 190px;
+    right: 0;
+    background-image: url(../images/decor-bread-large1.png);
+
+}
+
 .footer-container {
     display: flex;
     gap: 20px;
@@ -384,10 +425,35 @@ cursor: pointer;
     font-size: 14px;
 }
 
-.footer {
-    background-image: url('../images/footer-background.png');
-    background-color: var(--color-primary-dark);
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
+/*Modal*/
+.backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.backdrop.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.modal {
+    position: relative;
+    width: 880px;
+    height: 880px;
+    background-color: var(--color-primary-light);
+    border-radius: 32px;
+}
+
+.modal-btn-close {
+    position: absolute;
+    top: 40px;
+    right: 40px;
 }
